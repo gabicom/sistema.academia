@@ -1,0 +1,24 @@
+[Unit]
+Description=Backend Academia (Spring Boot) - PROEX
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=academia
+Group=academia
+WorkingDirectory=/opt/academia
+EnvironmentFile=/etc/academia/academia.env
+ExecStart=/usr/bin/java -Xms128m -Xmx384m -jar /opt/academia/app.jar
+# 143 = encerramento normal da JVM por SIGTERM
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+# Endurecimento basico
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

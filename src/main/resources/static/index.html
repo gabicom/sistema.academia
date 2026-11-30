@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Academy | Gerenciamento</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5f9;
+            color: #263247;
+        }
+
+        header {
+            background: #172b4d;
+            color: white;
+            padding: 24px 35px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #cbd5e1;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 35px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        nav button {
+            border: none;
+            background: #edf1f7;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #263247;
+        }
+
+        nav button:hover,
+        nav button.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        main {
+            padding: 35px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .card p {
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #2563eb;
+        }
+
+        .content {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 20px;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            nav {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>FITNESS ACADEMY</h1>
+    <p>Sistema de Gerenciamento de Academia</p>
+</header>
+
+<nav>
+    <button class="active">Dashboard</button>
+    <button>Alunos</button>
+    <button>Professores</button>
+    <button>Planos</button>
+    <button>Matrículas</button>
+</nav>
+
+<main>
+    <section class="welcome">
+        <h2>Bem-vindo ao painel!</h2>
+        <p>Gerencie as informações da sua academia em um só lugar.</p>
+    </section>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Total de alunos</h3>
+            <p id="totalAlunos">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Professores</h3>
+            <p id="totalProfessores">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Planos cadastrados</h3>
+            <p id="totalPlanos">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Matrículas</h3>
+            <p id="totalMatriculas">0</p>
+        </div>
+    </section>
+
+    <section class="content">
+        <h2>Painel de gerenciamento</h2>
+        <p style="margin-top: 12px;">
+            Selecione uma opção no menu para gerenciar os registros da academia.
+        </p>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

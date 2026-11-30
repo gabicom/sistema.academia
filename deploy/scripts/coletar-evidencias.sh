@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Somente LEITURA. Gera ~/evidencias-AAAAMMDD-HHMMSS.txt (R03, R04, R05, R08, R09, R10). Nao imprime segredos.
+OUT=~/evidencias-$(date +%Y%m%d-%H%M%S).txt
+s() { echo; echo "################ $*"; echo "\$ $*"; eval "$*" 2>&1; }
+{
+echo "Coleta em $(date -Is)"
+s "hostnamectl"
+s "uname -a"
+s "free -h"
+s "df -h"
+s "uptime"
+s "id; whoami"
+s "ls -l /etc/academia /opt/academia"
+s "getent passwd | grep -E 'academia|ubuntu'"
+s "sudo grep -rE '^(PermitRootLogin|PasswordAuthentication)' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/"
+s "sudo ss -lntp"
+s "sudo ufw status verbose"
+s "systemctl is-enabled nginx postgresql academia"
+s "systemctl is-active nginx postgresql academia"
+s "systemctl status nginx --no-pager | head -15"
+s "systemctl status academia --no-pager | head -15"
+s "sudo nginx -t"
+s "apt list --upgradable 2>/dev/null | head -20"
+s "ps aux --sort=-%mem | head -6"
+s "sudo tail -n 15 /var/log/nginx/access.log"
+s "sudo tail -n 15 /var/log/nginx/error.log"
+s "sudo journalctl -u academia -n 20 --no-pager"
+s "cat /opt/academia/VERSION"
+} | tee "$OUT"
+echo; echo "Arquivo salvo em $OUT  (revise antes de colocar no relatorio)"
